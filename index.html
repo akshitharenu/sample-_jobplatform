@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .form-content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            border: 2px solid #f0f2f5;
+            border-radius: 15px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.02), rgba(118, 75, 162, 0.02));
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.4em;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: inline-block;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #fff;
+            outline: none;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .file-upload {
+            border: 2px dashed #667eea;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+            cursor: pointer;
+            position: relative;
+        }
+
+        .file-upload:hover {
+            border-color: #764ba2;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            transform: scale(1.02);
+        }
+
+        .file-upload.dragover {
+            border-color: #764ba2;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            transform: scale(1.05);
+        }
+
+        .upload-icon {
+            font-size: 3.5em;
+            color: #667eea;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .upload-text {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .upload-subtext {
+            color: #999;
+            font-size: 0.95em;
+        }
+
+        #documentUpload {
+            display: none;
+        }
+
+        .preview-section {
+            margin-top: 25px;
+            padding: 25px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            background: #f8f9fa;
+            display: none;
+        }
+
+        .preview-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .preview-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .file-icon {
+            font-size: 2em;
+            color: #667eea;
+        }
+
+        .file-details h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .file-details p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .preview-img {
+            max-width: 150px;
+            max-height: 100px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .remove-file {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .remove-file:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #f0f2f5;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            min-width: 160px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #666;
+            border: 2px solid #e1e5e9;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+            display: none;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .checkbox-group {
+            margin-top: 15px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .checkbox-item:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+
+        .checkbox-item.checked {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 0;
+                border-radius: 0;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .form-content {
+                padding: 20px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .file-upload {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📄 Job Application</h1>
+            <p>Upload documents and provide application details</p>
+        </div>
+
+        <div class="form-content">
+            <div class="success-message" id="successMessage">
+                ✅ Application submitted successfully! We'll review your documents shortly.
+            </div>
+
+            <form id="applicationForm">
+                <!-- Document Upload Section -->
+                <div class="section">
+                    <h2 class="section-title">📎 Document Upload</h2>
+                    
+                    <div class="form-group">
+                        <label>Upload Documents</label>
+                        <div class="file-upload" id="fileUpload">
+                            <div class="upload-icon">📁</div>
+                            <div class="upload-text">Click to upload or drag and drop</div>
+                            <div class="upload-subtext">Resume, Cover Letter, Portfolio, etc.<br>PDF, DOC, DOCX, JPG, PNG up to 10MB each</div>
+                            <input type="file" id="documentUpload" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.gif">
+                        </div>
+                        <div class="preview-section" id="filePreview">
+                            <div id="fileList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Application Details Section -->
+                <div class="section">
+                    <h2 class="section-title">📧 Application Details</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="applicationDeadline">Application Deadline</label>
+                            <input type="date" id="applicationDeadline" name="applicationDeadline">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Contact Email <span class="required">*</span></label>
+                            <input type="email" id="contactEmail" name="contactEmail" required 
+                                   placeholder="your.email@example.com">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactPhone">Contact Phone</label>
+                        <input type="text" id="contactPhone" name="contactPhone" 
+                               placeholder="+1 (555) 123-4567">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="coverLetter">Cover Letter / Message</label>
+                        <textarea id="coverLetter" name="coverLetter" 
+                                  placeholder="Tell us why you're interested in this position and what makes you a great candidate..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additionalInfo">Additional Information</label>
+                        <textarea id="additionalInfo" name="additionalInfo"
+                                  placeholder="Any additional information you'd like to share (availability, salary expectations, etc.)"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Application Preferences</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="followUpEmail" name="preferences" value="follow-up-email">
+                                <label for="followUpEmail">Send me follow-up emails about this application</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="jobAlerts" name="preferences" value="job-alerts">
+                                <label for="jobAlerts">Subscribe to similar job alerts</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="privacyConsent" name="preferences" value="privacy-consent" required>
+                                <label for="privacyConsent">I consent to the processing of my personal data <span class="required">*</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-secondary" id="saveDraftBtn">Save Draft</button>
+                    <button type="submit" class="btn btn-primary">Submit Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Application data storage
+        let applicationData = {};
+        let uploadedFiles = [];
+
+        // Initialize form functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeForm();
+        });
+
+        function initializeForm() {
+            // File upload functionality
+            const fileUpload = document.getElementById('fileUpload');
+            const fileInput = document.getElementById('documentUpload');
+            const filePreview = document.getElementById('filePreview');
+            const fileList = document.getElementById('fileList');
+
+            // Click to upload
+            fileUpload.addEventListener('click', () => fileInput.click());
+
+            // Drag and drop functionality
+            fileUpload.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                fileUpload.classList.add('dragover');
+            });
+
+            fileUpload.addEventListener('dragleave', () => {
+                fileUpload.classList.remove('dragover');
+            });
+
+            fileUpload.addEventListener('drop', (e) => {
+                e.preventDefault();
+                fileUpload.classList.remove('dragover');
+                const files = Array.from(e.dataTransfer.files);
+                handleFileUpload(files);
+            });
+
+            // File input change
+            fileInput.addEventListener('change', (e) => {
+                const files = Array.from(e.target.files);
+                handleFileUpload(files);
+            });
+
+            // Checkbox styling
+            const checkboxItems = document.querySelectorAll('.checkbox-item');
+            checkboxItems.forEach(item => {
+                const checkbox = item.querySelector('input[type="checkbox"]');
+                checkbox.addEventListener('change', () => {
+                    if (checkbox.checked) {
+                        item.classList.add('checked');
+                    } else {
+                        item.classList.remove('checked');
+                    }
+                });
+            });
+
+            // Phone number formatting
+            document.getElementById('contactPhone').addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length >= 6) {
+                    value = value.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
+                } else if (value.length >= 3) {
+                    value = value.replace(/(\d{3})(\d{0,3})/, '($1) $2');
+                }
+                e.target.value = value;
+            });
+
+            // Button handlers
+            document.getElementById('saveDraftBtn').addEventListener('click', saveDraft);
+            document.getElementById('applicationForm').addEventListener('submit', submitApplication);
+        }
+
+        function handleFileUpload(files) {
+            files.forEach(file => {
+                // Validate file type
+                const allowedTypes = [
+                    'application/pdf',
+                    'application/msword',
+                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                    'image/jpeg',
+                    'image/jpg',
+                    'image/png',
+                    'image/gif'
+                ];
+
+                if (!allowedTypes.includes(file.type)) {
+                    alert(`File "${file.name}" is not a supported format.`);
+                    return;
+                }
+
+                // Validate file size (10MB)
+                if (file.size > 10 * 1024 * 1024) {
+                    alert(`File "${file.name}" is too large. Maximum size is 10MB.`);
+                    return;
+                }
+
+                // Add to uploaded files
+                uploadedFiles.push(file);
+                displayFilePreview(file);
+            });
+
+            if (uploadedFiles.length > 0) {
+                document.getElementById('filePreview').style.display = 'block';
+            }
+        }
+
+        function displayFilePreview(file) {
+            const fileList = document.getElementById('fileList');
+            const fileItem = document.createElement('div');
+            fileItem.className = 'preview-item';
+            fileItem.dataset.fileName = file.name;
+
+            const fileIcon = getFileIcon(file.type);
+            const fileSize = (file.size / 1024).toFixed(1) + ' KB';
+
+            fileItem.innerHTML = `
+                <div class="file-info">
+                    <div class="file-icon">${fileIcon}</div>
+                    <div class="file-details">
+                        <h4>${file.name}</h4>
+                        <p>${fileSize} • ${file.type.split('/')[1].toUpperCase()}</p>
+                    </div>
+                    ${file.type.startsWith('image/') ? 
+                        `<img class="preview-img" src="${URL.createObjectURL(file)}" alt="Preview">` : 
+                        ''
+                    }
+                </div>
+                <button type="button" class="remove-file" onclick="removeFile('${file.name}')">Remove</button>
+            `;
+
+            fileList.appendChild(fileItem);
+        }
+
+        function getFileIcon(fileType) {
+            if (fileType.includes('pdf')) return '📄';
+            if (fileType.includes('word') || fileType.includes('document')) return '📝';
+            if (fileType.startsWith('image/')) return '🖼️';
+            return '📎';
+        }
+
+        function removeFile(fileName) {
+            // Remove from uploaded files array
+            uploadedFiles = uploadedFiles.filter(file => file.name !== fileName);
+            
+            // Remove from display
+            const fileItem = document.querySelector(`[data-file-name="${fileName}"]`);
+            if (fileItem) {
+                fileItem.remove();
+            }
+
+            // Hide preview section if no files
+            if (uploadedFiles.length === 0) {
+                document.getElementById('filePreview').style.display = 'none';
+            }
+        }
+
+        function collectFormData() {
+            const form = document.getElementById('applicationForm');
+            const formData = new FormData(form);
+            
+            // Collect preferences
+            const preferences = [];
+            document.querySelectorAll('input[name="preferences"]:checked').forEach(cb => {
+                preferences.push(cb.value);
+            });
+
+            applicationData = {
+                applicationDeadline: formData.get('applicationDeadline'),
+                contactEmail: formData.get('contactEmail'),
+                contactPhone: formData.get('contactPhone'),
+                coverLetter: formData.get('coverLetter'),
+                additionalInfo: formData.get('additionalInfo'),
+                preferences: preferences,
+                uploadedFiles: uploadedFiles.map(file => ({
+                    name: file.name,
+                    size: file.size,
+                    type: file.type
+                }))
+            };
+
+            return applicationData;
+        }
+
+        function saveDraft() {
+            const data = collectFormData();
+            
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.innerHTML = '💾 Draft saved successfully!';
+            successMessage.style.display = 'block';
+            
+            console.log('Draft saved:', data);
+            
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+        }
+
+        function submitApplication(e) {
+            e.preventDefault();
+            
+            const data = collectFormData();
+            
+            // Validate required fields
+            if (!data.contactEmail) {
+                alert('Please provide a contact email.');
+                return;
+            }
+
+            if (!document.getElementById('privacyConsent').checked) {
+                alert('Please consent to the processing of your personal data.');
+                return;
+            }
+
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            
+            console.log('Application submitted:', data);
+            console.log('Files to upload:', uploadedFiles);
+            
+            // Simulate submission
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+                
+                // Show submission summary
+                let summary = `Application Submitted Successfully!\n\n`;
+                summary += `Contact Email: ${data.contactEmail}\n`;
+                if (data.contactPhone) summary += `Phone: ${data.contactPhone}\n`;
+                if (data.applicationDeadline) summary += `Deadline: ${data.applicationDeadline}\n`;
+                if (uploadedFiles.length > 0) {
+                    summary += `\nUploaded Files (${uploadedFiles.length}):\n`;
+                    uploadedFiles.forEach(file => {
+                        summary += `• ${file.name} (${(file.size / 1024).toFixed(1)} KB)\n`;
+                    });
+                }
+                if (data.preferences.length > 0) {
+                    summary += `\nPreferences: ${data.preferences.join(', ')}\n`;
+                }
+                
+                alert(summary);
+                
+                // Reset form
+                document.getElementById('applicationForm').reset();
+                uploadedFiles = [];
+                document.getElementById('filePreview').style.display = 'none';
+                document.getElementById('fileList').innerHTML = '';
+                
+                // Reset checkbox styling
+                document.querySelectorAll('.checkbox-item').forEach(item => {
+                    item.classList.remove('checked');
+                });
+                
+            }, 2000);
+        }
+
+        // Auto-save functionality
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Auto-save draft every 30 seconds if there's content
+        setInterval(() => {
+            const form = document.getElementById('applicationForm');
+            const formData = new FormData(form);
+            let hasContent = false;
+            
+            for (let [key, value] of formData.entries()) {
+                if (value.trim()) {
+                    hasContent = true;
+                    break;
+                }
+            }
+            
+            if (hasContent || uploadedFiles.length > 0) {
+                console.log('Auto-saving draft...');
+                // In a real app, you'd send this to your server
+            }
+        }, 30000);
+    </script>
+</body>
+</html>
